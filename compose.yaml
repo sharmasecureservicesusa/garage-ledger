@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: garage-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: garage
+      POSTGRES_PASSWORD: garage_secret
+      POSTGRES_DB: garage_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - garage_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U garage -d garage_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: garage-ledger-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://garage:garage_secret@postgres:5432/garage_db
+      SESSION_SECRET: garage_ledger_dev_session_secret_32_characters_minimum
+      OWNER_EMAIL: garage@workshop.local
+      OWNER_PASSWORD: garage_ledger_owner_password
+      GARAGE_TIMEZONE: America/Vancouver
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - receipts_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  garage_pgdata:
+  receipts_data:
