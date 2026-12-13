@@ -1,12 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Wrench, Gauge, Calendar, Plus, ShieldCheck, AlertCircle } from "lucide-react";
+import { Wrench, Gauge, Calendar, Plus } from "lucide-react";
 
 export function App() {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
   const [serviceModal, setServiceModal] = useState<boolean>(false);
   const [odoInput, setOdoInput] = useState<number>(121000);
-  const [serviceNotes, setServiceNotes] = useState<string>("");
   const [partDesc, setPartDesc] = useState<string>("Oil Filter & 0W-20 Synthetic");
   const [partCost, setPartCost] = useState<number>(45);
 

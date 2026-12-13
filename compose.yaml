@@ -21,6 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: sharmasecureservicesusa/garage-ledger:latest
     container_name: garage-ledger-app
     restart: unless-stopped
     ports:
